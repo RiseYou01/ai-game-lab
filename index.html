@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robo-Buddy: AI Game Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">🤖</span>
+        <div>
+          <h1>Robo-Buddy <span class="badge">AI Game Lab</span></h1>
+          <p class="subtitle">Collect stars faster than the AI — and peek inside its brain!</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btnPause" class="btn secondary" type="button">Pause</button>
+        <button id="btnReset" class="btn secondary" type="button">New Round</button>
+        <button id="btnMute" class="btn secondary" type="button" title="Toggle sound">🔊 Sound On</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="stage-wrap">
+        <canvas id="gameCanvas" width="840" height="540" aria-label="Robo-Buddy game arena"></canvas>
+
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <h2 id="overlayTitle">Ready to race an AI?</h2>
+            <p id="overlayText">
+              Grab glowing stars with <strong>WASD / Arrow keys</strong> (or move your mouse while holding click).
+              Turn on <strong>Show AI Thinking</strong> to watch how Robo-Buddy makes decisions!
+            </p>
+            <button id="btnStart" class="btn primary" type="button">Start Game</button>
+          </div>
+        </div>
+
+        <div class="controls-hint">
+          <span><strong>Move:</strong> Arrow Keys / WASD / Drag</span>
+          <span><strong>Pause:</strong> Space</span>
+          <span><strong>Goal:</strong> First to <strong id="goalLabel">15</strong> stars wins!</span>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <section class="card scoreboard">
+          <h2>Scoreboard</h2>
+          <div class="scores">
+            <div class="score-box player">
+              <span class="label">You</span>
+              <span id="playerScore" class="value">0</span>
+            </div>
+            <div class="vs">VS</div>
+            <div class="score-box ai">
+              <span class="label">Robo-Buddy</span>
+              <span id="aiScore" class="value">0</span>
+            </div>
+          </div>
+          <div class="status-line">
+            <span>Round: <strong id="roundNum">1</strong></span>
+            <span>Streak: <strong id="streakNum">0</strong></span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>AI Brain Mode</h2>
+          <div class="mode-group" role="radiogroup" aria-label="AI Brain Mode">
+            <button class="mode-btn" data-mode="chase" type="button">
+              <strong>Simple Chase</strong>
+              <small>Always runs straight to the closest star.</small>
+            </button>
+            <button class="mode-btn active" data-mode="smart" type="button">
+              <strong>Smart Dodger</strong>
+              <small>Plans ahead and steers away from hazards.</small>
+            </button>
+            <button class="mode-btn" data-mode="learner" type="button">
+              <strong>Memory Learner</strong>
+              <small>Remembers dangerous spots each time it gets bonked!</small>
+            </button>
+          </div>
+
+          <label class="toggle-row">
+            <input id="chkThinking" type="checkbox" checked />
+            <span>Show AI Thinking</span>
+          </label>
+          <p class="tiny-note">
+            Green line = target star · Orange rays = danger sensors · Red tiles = learned danger memory
+          </p>
+
+          <div id="learnerStats" class="learner-stats">
+            <span>Danger memories: <strong id="memoryCount">0</strong></span>
+            <button id="btnClearMem" class="link-btn" type="button">Forget all</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Tweak the World</h2>
+          <label class="slider-row">
+            <span>AI Speed <strong id="valAiSpeed">1.0x</strong></span>
+            <input id="rngAiSpeed" type="range" min="0.5" max="1.6" step="0.1" value="1.0" />
+          </label>
+          <label class="slider-row">
+            <span>Stars on Map <strong id="valStars">5</strong></span>
+            <input id="rngStars" type="range" min="2" max="12" step="1" value="5" />
+          </label>
+          <label class="slider-row">
+            <span>Hazards <strong id="valHazards">4</strong></span>
+            <input id="rngHazards" type="range" min="0" max="10" step="1" value="4" />
+          </label>
+        </section>
+
+        <section class="card tip-card">
+          <h2>Try changing this!</h2>
+          <p id="aiThoughtText" class="thought-box">Buddy is waiting for the round to start.</p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="sound.js"></script>
+  <script src="ai.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
